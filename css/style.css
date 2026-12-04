@@ -10236,7 +10236,7 @@ body.modal-open .modal-backdrop {
 }
 
 #announcementModal .modal-header {
-    background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+    background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
     border-bottom: none;
     padding: 25px 30px;
     text-align: center;
@@ -10339,7 +10339,7 @@ body.modal-open .modal-backdrop {
     width: 40px;
     height: 40px;
     background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 3px;
+    border-radius: 50%;
     background-size: 60%;
     background-repeat: no-repeat;
     background-position: center;
@@ -10364,10 +10364,27 @@ body.modal-open .modal-backdrop {
     border-color: #10b981;
     color: #065f46;
     border-left: 4px solid #10b981;
+    border-radius: 14px;
 }
 
 #announcementModal .text-success {
     color: #059669 !important;
+}
+
+#announcementModal .modal-footer .btn-success {
+    border-radius: 999px;
+    padding: 8px 28px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+#announcementModal .modal-footer .btn-success:hover,
+#announcementModal .modal-footer .btn-success:focus {
+    background-color: #ffffff !important;
+    color: #059669 !important;
+    border-color: #059669 !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* ============== RESPONSIVE STYLES ============== */
