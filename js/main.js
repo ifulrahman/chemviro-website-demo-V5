@@ -238,7 +238,9 @@ if (window.jQuery) {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background-color: rgba(0,0,0,0.75);
+      background-color: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 10001;
       justify-content: center;
       align-items: center;
@@ -248,7 +250,9 @@ if (window.jQuery) {
     overlay.innerHTML = `
       <div style="
         position: relative;
-        background: white;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(24px) saturate(200%);
+        -webkit-backdrop-filter: blur(24px) saturate(200%);
         border-radius: 14px;
         max-width: 480px;
         width: 90%;
@@ -258,7 +262,7 @@ if (window.jQuery) {
         font-family: 'Poppins', sans-serif;
       ">
         <!-- Header -->
-        <div style="background: linear-gradient(135deg, #047857, #059669); padding: 22px 24px 18px; position: relative;">
+        <div style="background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%); padding: 22px 24px 18px; position: relative;">
           <button id="closeIsoPopup" style="
             position: absolute; top: 14px; right: 16px;
             background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
@@ -277,13 +281,13 @@ if (window.jQuery) {
 
         <!-- Body -->
         <div style="padding: 20px 24px 24px;">
-          <p style="font-size: 13px; color: #374151; margin-bottom: 14px; line-height: 1.6;">
+          <p style="font-size: 13px; color: #FFFFFF; margin-bottom: 14px; line-height: 1.6;">
             PT Chemviro Buana Indonesia dengan bangga mengumumkan telah memperoleh <strong>4 Sertifikasi Internasional</strong> baru dari <strong>Globus Certifications Private Limited</strong> dan <strong>QVR (Quality Verification Registrar)</strong>:
           </p>
 
           <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
 
-              <div style="display: flex; align-items: center; gap: 12px; background: #f0fdf4; border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
+              <div style="display: flex; align-items: center; gap: 12px; background: rgba(236, 253, 245, 0.55); backdrop-filter: blur(6px); border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
             <img src="img/home-logo/1713.jpeg" alt="ISO 9001" style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: white; padding: 2px; flex-shrink: 0;">
             <div>
               <p style="margin:0; font-size: 13px; font-weight: 700; color: #065f46;">ISO 9001:2015</p>
@@ -291,7 +295,7 @@ if (window.jQuery) {
             </div>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 12px; background: #f0fdf4; border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(236, 253, 245, 0.55); backdrop-filter: blur(6px); border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
             <img src="img/home-logo/1712.jpeg" alt="ISO 14001" style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: white; padding: 2px; flex-shrink: 0;">
             <div>
               <p style="margin:0; font-size: 13px; font-weight: 700; color: #065f46;">ISO 14001:2015</p>
@@ -299,7 +303,7 @@ if (window.jQuery) {
             </div>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 12px; background: #f0fdf4; border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(236, 253, 245, 0.55); backdrop-filter: blur(6px); border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
             <img src="img/home-logo/1720.jpeg" alt="ISO 45001" style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: white; padding: 2px; flex-shrink: 0;">
             <div>
               <p style="margin:0; font-size: 13px; font-weight: 700; color: #065f46;">ISO 45001:2018</p>
@@ -307,7 +311,7 @@ if (window.jQuery) {
             </div>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 12px; background: #f0fdf4; border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(236, 253, 245, 0.55); backdrop-filter: blur(6px); border-radius: 8px; padding: 10px 14px; border-left: 3px solid #059669;">
             <img src="img/home-logo/37001.jpeg" alt="ISO 37001" style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: white; padding: 2px; flex-shrink: 0;">
             <div>
               <p style="margin:0; font-size: 13px; font-weight: 700; color: #065f46;">ISO 37001:2016</p>
