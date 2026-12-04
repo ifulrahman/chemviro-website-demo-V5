@@ -10787,3 +10787,118 @@ body.modal-open .modal-backdrop {
         transform: scale(1.08);
         box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     }
+
+/* =========================================================
+   Beranda: navbar oval glass + sudut membulat (homepage only)
+   Semua rule di-scope ke body.home-page, warna & konten tetap.
+   ========================================================= */
+
+/* --- Navbar: pill oval saat hover/aktif, transisi halus --- */
+body.home-page .navbar-dark .navbar-nav {
+    align-items: center;
+}
+
+body.home-page .navbar-dark .navbar-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 8px 16px;
+    margin: 10px 6px;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+body.home-page .navbar-dark .navbar-nav .nav-link.dropdown-toggle i.fa-angle-down {
+    margin-left: 8px;
+}
+
+body.home-page .navbar-dark .navbar-nav .nav-link:hover,
+body.home-page .navbar-dark .navbar-nav .nav-link.active,
+body.home-page .navbar-dark .navbar-nav .show > .nav-link {
+    background-color: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+@media (max-width: 991.98px) {
+    body.home-page .navbar-dark .navbar-nav {
+        align-items: flex-start;
+    }
+
+    body.home-page .navbar-dark .navbar-nav .nav-link {
+        padding: 8px 16px;
+        margin: 4px 0;
+    }
+}
+
+/* --- Dropdown menu: panel kaca transparan, sudut membulat --- */
+body.home-page .navbar-dark .dropdown-menu {
+    background-color: rgba(2, 152, 72, 0.85) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    overflow: hidden;
+}
+
+/* --- Hero & slider carousel: sudut membulat --- */
+body.home-page #header-carousel,
+body.home-page #auditSlider,
+body.home-page #trainingSlider {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* --- Kotak produk/galeri: sudut membulat --- */
+body.home-page .product-offer {
+    border-radius: 18px;
+}
+
+body.home-page .product-item {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* --- Kartu sertifikat & gambar sertifikat: sudut membulat --- */
+body.home-page .carousel-item .card.border-0 {
+    border-radius: 16px;
+}
+
+body.home-page .certificate-img {
+    border-radius: 14px;
+}
+
+/* --- Logo pelanggan & akreditasi: sudut membulat --- */
+body.home-page .owl-carousel.vendor-carousel .bg-light {
+    border-radius: 14px;
+}
+
+body.home-page .logo-zoomable {
+    border-radius: 14px;
+}
+
+/* IAF/UAF: logo isi penuh sampai sudut, jangan dibulatkan agar tidak terpotong */
+body.home-page .logo-zoomable.logo-square {
+    border-radius: 0;
+}
+
+/* --- Peta embed: sudut membulat --- */
+body.home-page .embed-responsive-custom {
+    border-radius: 20px;
+}
+
+/* --- Tombol back-to-top: jadi lingkaran --- */
+body.home-page .back-to-top {
+    border-radius: 50%;
+}
+
+/* --- Tombol Details & tombol lain: jadi oval --- */
+body.home-page .btn-outline-light,
+body.home-page .btn-primary {
+    border-radius: 999px;
+}
+
+/* --- Indikator carousel (titik di bawah slider): jadi bulat --- */
+body.home-page .carousel-indicators li,
+body.home-page .carousel-indicators .active {
+    border-radius: 999px;
+}
