@@ -26,3 +26,53 @@ body.home-page .bg-dark {
 body.home-page .navbar-dark .dropdown-menu {
     background-color: rgba(43, 43, 43, 0.85) !important;
 }
+
+/* --- Email di topbar: benar-benar bold (menang dari rule h5 { font-weight: 500 !important } di style.css) --- */
+body.home-page .topbar-email {
+    font-weight: 700 !important;
+}
+
+/* --- Ikon sosial media di topbar: interaktif saat dihover --- */
+body.home-page .topbar-social {
+    display: inline-flex;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+body.home-page .topbar-social:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+body.home-page .topbar-social--instagram:hover {
+    color: #E1306C !important;
+}
+
+body.home-page .topbar-social--youtube:hover {
+    color: #FF0000 !important;
+}
+
+body.home-page .topbar-social--linkedin:hover {
+    color: #0A66C2 !important;
+}
+
+/* --- Topbar di mobile: perkecil logo, teks email, dan ikon sosmed --- */
+@media (max-width: 575.98px) {
+    body.home-page .topbar-logo {
+        width: 65px !important;
+    }
+
+    body.home-page .topbar-email-label {
+        font-size: 10px !important;
+    }
+
+    body.home-page .topbar-email {
+        font-size: 11px !important;
+    }
+
+    body.home-page .topbar-social-wrap {
+        gap: 10px !important;
+    }
+
+    body.home-page .topbar-social {
+        font-size: 15px !important;
+    }
+}
