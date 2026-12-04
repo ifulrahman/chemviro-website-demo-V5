@@ -1,0 +1,28 @@
+/* ============================================================
+   Homepage-only theme overrides
+   Sumber: "Company Branding: Pilot Content FIX" style guide.
+   Semua rule di sini di-scope ke body.home-page (index.html saja),
+   jadi halaman lain di luar beranda tidak terdampak sama sekali.
+   ============================================================ */
+
+:root {
+    --home-dark: #2b2b2b;   /* warna paling gelap dari palet pilot content */
+    --home-font: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* padanan web-safe untuk "Helvetica Now" di pilot content */
+}
+
+/* --- Font: ikuti font utama pilot content --- */
+body.home-page {
+    font-family: var(--home-font);
+}
+
+/* --- Navbar & footer: pakai warna paling gelap dari pilot content ---
+   Navbar dan footer sama-sama memakai class Bootstrap .bg-dark,
+   jadi satu override ini otomatis menyamakan keduanya. */
+body.home-page .bg-dark {
+    background-color: var(--home-dark) !important;
+}
+
+/* --- Dropdown navbar (glass): ikut warna gelap yang sama --- */
+body.home-page .navbar-dark .dropdown-menu {
+    background-color: rgba(43, 43, 43, 0.85) !important;
+}
