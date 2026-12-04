@@ -116,3 +116,25 @@ body.home-page .topbar-social--linkedin:hover {
         font-size: 0.9rem;
     }
 }
+
+/* --- Judul section (Our Customers, Our Products, Sertifikat & Penghargaan,
+   Gallery): font elegan & unik dengan aksen gradasi hijau brand --- */
+body.home-page .section-title,
+body.home-page .section-title span {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1f2a28;
+}
+
+/* Teks judul: gradasi dominan gelap, hijau cuma sedikit di ujung.
+   Dipasang di span terpisah (.title-gradient) di DALAM span bg-secondary
+   yang sudah ada, supaya kotak bg-secondary itu tetap solid dan terus
+   menutupi garis putus-putus dekoratif di belakangnya (tidak tembus). */
+body.home-page .title-gradient {
+    background: linear-gradient(90deg, #1f2a28 0%, #1f2a28 30%, #029848 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
