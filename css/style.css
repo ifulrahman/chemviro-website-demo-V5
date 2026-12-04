@@ -10830,14 +10830,26 @@ body.home-page .navbar-dark .navbar-nav .show > .nav-link {
     }
 }
 
-/* --- Dropdown menu: panel kaca transparan, sudut membulat --- */
+/* --- Dropdown menu: panel kaca gelap senada navbar, sudut membulat --- */
 body.home-page .navbar-dark .dropdown-menu {
-    background-color: rgba(2, 152, 72, 0.85) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(52, 58, 64, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-radius: 18px !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
     overflow: hidden;
+}
+
+body.home-page .navbar-dark .dropdown-menu .dropdown-item {
+    background-color: transparent;
+    color: #FFFFFF;
+}
+
+body.home-page .navbar-dark .dropdown-menu .dropdown-item:hover,
+body.home-page .navbar-dark .dropdown-menu .dropdown-item:focus {
+    background-color: rgba(2, 152, 72, 0.25);
+    color: #029848;
 }
 
 /* --- Hero & slider carousel: sudut membulat --- */
