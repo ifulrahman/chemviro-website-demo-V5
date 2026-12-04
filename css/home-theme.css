@@ -131,6 +131,14 @@ body.home-page .section-title span {
    Dipasang di span terpisah (.title-gradient) di DALAM span bg-secondary
    yang sudah ada, supaya kotak bg-secondary itu tetap solid dan terus
    menutupi garis putus-putus dekoratif di belakangnya (tidak tembus). */
+/* --- Tombol back-to-top: outline saat diklik/fokus jadi hijau, bukan kuning --- */
+body.home-page .back-to-top:focus,
+body.home-page .back-to-top:active,
+body.home-page .back-to-top.focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(2, 152, 72, 0.5) !important;
+}
+
 body.home-page .title-gradient {
     background: linear-gradient(90deg, #1f2a28 0%, #1f2a28 30%, #029848 100%);
     -webkit-background-clip: text;
