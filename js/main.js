@@ -20,6 +20,16 @@
     $(window).resize(toggleNavbarMethod);
   });
 
+  // Navbar sticky + glass saat discroll (khusus desktop, beranda saja)
+  $(window).scroll(function () {
+    var $mainNavbar = $("#mainNavbar");
+    if ($mainNavbar.length && $(window).width() > 992) {
+      $mainNavbar.toggleClass("navbar-scrolled", $(this).scrollTop() > 50);
+    } else {
+      $mainNavbar.removeClass("navbar-scrolled");
+    }
+  });
+
   // Back to top button
   $(window).scroll(function () {
     if ($(this).scrollTop() > 100) {

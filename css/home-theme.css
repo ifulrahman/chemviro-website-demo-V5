@@ -76,3 +76,43 @@ body.home-page .topbar-social--linkedin:hover {
         font-size: 15px !important;
     }
 }
+
+/* --- Navbar sticky, menyusut jadi pill oval glass saat discroll (khusus desktop) --- */
+@media (min-width: 992px) {
+    body.home-page #mainNavbar {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        transition: background-color 0.4s ease, padding 0.4s ease;
+    }
+
+    body.home-page #mainNavbar .navbar {
+        transition: all 0.4s ease;
+    }
+
+    /* Saat discroll: wrapper luar jadi transparan, beri sedikit jarak atas-bawah */
+    body.home-page #mainNavbar.navbar-scrolled {
+        background-color: transparent !important;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    /* Nav bagian dalam menyusut jadi pill oval mengambang, kaca transparan */
+    body.home-page #mainNavbar.navbar-scrolled .navbar {
+        background-color: rgba(43, 43, 43, 0.6) !important;
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-radius: 999px;
+        width: max-content;
+        max-width: 95%;
+        margin: 0 auto;
+        padding: 6px 20px !important;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    body.home-page #mainNavbar.navbar-scrolled .nav-link {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        font-size: 0.9rem;
+    }
+}
