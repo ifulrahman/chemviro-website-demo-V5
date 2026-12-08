@@ -238,7 +238,6 @@ if (window.jQuery) {
 
     const popup = document.getElementById("homePopup");
     const closeBtn = document.getElementById("closeHomePopup");
-    const ctaCloseBtn = document.getElementById("closeHomePopupCta");
     if (!popup) return;
 
     function closePopup() {
@@ -254,7 +253,6 @@ if (window.jQuery) {
     }, 300);
 
     if (closeBtn) closeBtn.addEventListener("click", closePopup);
-    if (ctaCloseBtn) ctaCloseBtn.addEventListener("click", closePopup);
 
     // Close popup when clicking outside the content
     popup.addEventListener("click", function (e) {
