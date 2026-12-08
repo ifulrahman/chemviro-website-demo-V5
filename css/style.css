@@ -10666,20 +10666,72 @@ body.modal-open .modal-backdrop {
 
 
 /* ------------------- Certificate Carousel Styles ----------------- */
+
+/* Bingkai seragam: tiap sertifikat (ukuran aslinya beda-beda) ditampilkan
+   di dalam kotak dengan tinggi tetap, jadi tinggi slide tidak lagi
+   berubah-ubah antar sertifikat dan tombol panah selalu rata. */
+.certificate-frame {
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
 .certificate-img {
-        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        cursor: pointer;
-    }
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+}
 
-    .certificate-img:hover {
-        transform: scale(1.03);
-        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-    }
+.certificate-img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
 
-    #certificateCarousel .carousel-control-prev,
-    #certificateCarousel .carousel-control-next {
-        width: -10%;
+@media (max-width: 767.98px) {
+    .certificate-frame {
+        height: 260px;
     }
+}
+
+/* Caption teks: tinggi dikunci ke yang terpanjang, supaya saat carousel
+   digeser, tinggi total slide tidak ikut naik-turun (tetap seragam) */
+#certificateCarousel .card-body {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 767.98px) {
+    #certificateCarousel .card-body {
+        min-height: 120px;
+    }
+}
+
+/* Tombol panah: lingkaran kaca, ukuran & posisi konsisten di semua slide */
+#certificateCarousel .carousel-control-prev,
+#certificateCarousel .carousel-control-next {
+    width: 50px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+}
+
+#certificateCarousel .carousel-control-prev-icon,
+#certificateCarousel .carousel-control-next-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    background-size: 45%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
 
     #certificateCarousel .carousel-indicators {
         bottom: -30px;

@@ -114,17 +114,6 @@ function openAnnouncementModal() {
   $("#announcementModal").modal("show");
 }
 
-document
-  .querySelector(".card-img-top")
-  .addEventListener("mouseover", function () {
-    this.style.transform = "scale(1.03)";
-  });
-document
-  .querySelector(".card-img-top")
-  .addEventListener("mouseout", function () {
-    this.style.transform = "scale(1)";
-  });
-
 function lockCarouselToTallestItem(carouselId) {
   const carousel = document.getElementById(carouselId);
   if (!carousel) return;
