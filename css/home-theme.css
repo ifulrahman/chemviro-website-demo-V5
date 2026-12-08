@@ -179,11 +179,12 @@ body.home-page .gallery-tile img {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease;
+    transition: transform 0.5s ease, filter 0.5s ease;
 }
 
 body.home-page .gallery-tile:hover img {
     transform: scale(1.08);
+    filter: brightness(0.85);
 }
 
 body.home-page .gallery-tile-overlay {
@@ -192,20 +193,25 @@ body.home-page .gallery-tile-overlay {
     display: flex;
     align-items: flex-end;
     padding: 14px;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.78) 100%);
-    opacity: 0;
-    transition: opacity 0.35s ease;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.78) 100%);
+    transition: background 0.35s ease;
 }
 
 body.home-page .gallery-tile:hover .gallery-tile-overlay {
-    opacity: 1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 35%, rgba(0, 0, 0, 0.85) 100%);
 }
 
 body.home-page .gallery-tile-overlay span {
+    display: inline-block;
     color: #ffffff;
     font-size: 0.8rem;
     font-weight: 600;
     line-height: 1.3;
+    transition: transform 0.35s ease;
+}
+
+body.home-page .gallery-tile:hover .gallery-tile-overlay span {
+    transform: translateY(-4px);
 }
 
 @media (max-width: 767.98px) {
@@ -216,12 +222,6 @@ body.home-page .gallery-tile-overlay span {
 
     body.home-page .gallery-tile--tall {
         grid-row: span 1;
-    }
-
-    /* Di mobile, caption langsung tampil (tidak perlu hover) */
-    body.home-page .gallery-tile-overlay {
-        opacity: 1;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.78) 100%);
     }
 }
 
