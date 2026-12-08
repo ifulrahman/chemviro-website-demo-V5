@@ -182,6 +182,33 @@ if (window.jQuery) {
   });
 }
 
+// Klik tile gallery beranda - buka lightbox dengan gambar + caption
+document.addEventListener("click", function (e) {
+  const tile = e.target.closest(".gallery-tile");
+  if (!tile) return;
+
+  const img = tile.querySelector("img");
+  const modalImg = document.getElementById("galleryModalImg");
+  const modalCaption = document.getElementById("galleryModalCaption");
+  if (!img || !modalImg) return;
+
+  modalImg.src = img.getAttribute("src");
+  if (modalCaption) {
+    modalCaption.textContent = tile.getAttribute("data-gallery-caption") || "";
+  }
+
+  if (window.jQuery) {
+    $("#galleryModal").modal("show");
+  }
+});
+
+if (window.jQuery) {
+  $("#galleryModal").on("hidden.bs.modal", function () {
+    $("#galleryModalImg").attr("src", "");
+    $("#galleryModalCaption").text("");
+  });
+}
+
 
 // ======================================================================
 // POPUP HOME FUNCTIONALITY

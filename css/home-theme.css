@@ -139,6 +139,111 @@ body.home-page .back-to-top.focus {
     box-shadow: 0 0 0 0.2rem rgba(2, 152, 72, 0.5) !important;
 }
 
+/* ============================================================
+   Gallery beranda: mosaic/bento grid interaktif, bukan lagi
+   4 kotak seragam. Hover = zoom + caption muncul dari bawah;
+   klik = buka lightbox (#galleryModal, logic di js/main.js)
+   ============================================================ */
+body.home-page .gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 160px;
+    grid-auto-flow: dense;
+    gap: 14px;
+}
+
+body.home-page .gallery-tile {
+    position: relative;
+    grid-column: span 1;
+    grid-row: span 1;
+    overflow: hidden;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+body.home-page .gallery-tile--big {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+body.home-page .gallery-tile--wide {
+    grid-column: span 2;
+}
+
+body.home-page .gallery-tile--tall {
+    grid-row: span 2;
+}
+
+body.home-page .gallery-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+body.home-page .gallery-tile:hover img {
+    transform: scale(1.08);
+}
+
+body.home-page .gallery-tile-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.78) 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+body.home-page .gallery-tile:hover .gallery-tile-overlay {
+    opacity: 1;
+}
+
+body.home-page .gallery-tile-overlay span {
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+@media (max-width: 767.98px) {
+    body.home-page .gallery-mosaic {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 150px;
+    }
+
+    body.home-page .gallery-tile--tall {
+        grid-row: span 1;
+    }
+
+    /* Di mobile, caption langsung tampil (tidak perlu hover) */
+    body.home-page .gallery-tile-overlay {
+        opacity: 1;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.78) 100%);
+    }
+}
+
+/* Tombol "Lihat Semua Galeri": gradasi hijau senada tema beranda, oval, interaktif saat hover */
+body.home-page .gallery-cta-btn {
+    display: inline-block;
+    color: #ffffff;
+    background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(2, 152, 72, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+body.home-page .gallery-cta-btn:hover,
+body.home-page .gallery-cta-btn:focus {
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 26px rgba(2, 152, 72, 0.45);
+    filter: brightness(1.08);
+}
+
 body.home-page .title-gradient {
     background: linear-gradient(90deg, #1f2a28 0%, #1f2a28 30%, #029848 100%);
     -webkit-background-clip: text;

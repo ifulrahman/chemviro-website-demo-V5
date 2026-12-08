@@ -1066,30 +1066,65 @@
     <!-- Gallery Start -->
     <div class="container-fluid pt-5 mb-5">
         <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-secondary pr-3"><span class="title-gradient">Gallery</span></span></h2>
-        <div class="row px-xl-5">
-            <div class="col-md-6">
-                <div class="product-offer mb-30" style="height: 300px;">
-                    <img class="img-fluid rounded" src="img/gallery/gallery-1.jpg" alt="">
+        <div class="px-xl-5">
+            <div class="gallery-mosaic">
+                <div class="gallery-tile gallery-tile--big" data-gallery-caption="Pemasangan Alat Sparing PT Gunung Selamat Lestari, Sumatera Utara (2024)">
+                    <img src="details/gallery/img/doc12.jpg" alt="Pemasangan Alat Sparing PT Gunung Selamat Lestari, Sumatera Utara (2024)">
+                    <div class="gallery-tile-overlay"><span>Pemasangan Alat Sparing PT Gunung Selamat Lestari, Sumatera Utara (2024)</span></div>
+                </div>
+                <div class="gallery-tile" data-gallery-caption="Kegiatan festival pengendalian lingkungan yang diadakan oleh KLHK pada tanggal 23 - 24 April 2024">
+                    <img src="details/gallery/img/doc9.jpg" alt="Kegiatan festival pengendalian lingkungan yang diadakan oleh KLHK pada tanggal 23 - 24 April 2024">
+                    <div class="gallery-tile-overlay"><span>Festival Pengendalian Lingkungan KLHK (2024)</span></div>
+                </div>
+                <div class="gallery-tile" data-gallery-caption="Training dan Sertifikasi Hygiene Industri Muda (HIMU) Tahun 2023">
+                    <img src="details/gallery/img/doc16.png" alt="Training dan Sertifikasi Hygiene Industri Muda (HIMU) Tahun 2023">
+                    <div class="gallery-tile-overlay"><span>Training &amp; Sertifikasi Hygiene Industri Muda (2023)</span></div>
+                </div>
+                <div class="gallery-tile gallery-tile--tall" data-gallery-caption="Training Outdoor Maintenance Alat Sparing PT Golden Textile Indonesia, Kendal, Jawa Tengah (2024)">
+                    <img src="details/gallery/img/doc13.png" alt="Training Outdoor Maintenance Alat Sparing PT Golden Textile Indonesia, Kendal, Jawa Tengah (2024)">
+                    <div class="gallery-tile-overlay"><span>Training Outdoor Maintenance Alat Sparing, Kendal (2024)</span></div>
+                </div>
+                <div class="gallery-tile" data-gallery-caption="Pemasangan Alat AQMS PT Pelabuhan Indonesia II, Jakarta (2019)">
+                    <img src="details/gallery/img/doc1.png" alt="Pemasangan Alat AQMS PT Pelabuhan Indonesia II, Jakarta (2019)">
+                    <div class="gallery-tile-overlay"><span>Pemasangan Alat AQMS PT Pelabuhan Indonesia II, Jakarta (2019)</span></div>
+                </div>
+                <div class="gallery-tile" data-gallery-caption="Industrial Hygiene (2023)">
+                    <img src="details/gallery/img/doc17.png" alt="Industrial Hygiene (2023)">
+                    <div class="gallery-tile-overlay"><span>Industrial Hygiene (2023)</span></div>
+                </div>
+                <div class="gallery-tile gallery-tile--wide" data-gallery-caption="Pemasangan Alat Sparing PT Kuala Lumpur Kepong (KLK) Dumai, Riau (2021)">
+                    <img src="details/gallery/img/doc7.jpg" alt="Pemasangan Alat Sparing PT Kuala Lumpur Kepong (KLK) Dumai, Riau (2021)">
+                    <div class="gallery-tile-overlay"><span>Pemasangan Alat Sparing PT KLK, Dumai (2021)</span></div>
+                </div>
+                <div class="gallery-tile" data-gallery-caption="Pemasangan Alat Sparing PT Antam UBPE Pongkor, Bogor, Indonesia (2021)">
+                    <img src="details/gallery/img/doc2.jpg" alt="Pemasangan Alat Sparing PT Antam UBPE Pongkor, Bogor, Indonesia (2021)">
+                    <div class="gallery-tile-overlay"><span>Pemasangan Alat Sparing PT Antam UBPE Pongkor (2021)</span></div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="product-offer mb-30" style="height: 300px;">
-                    <img class="img-fluid rounded" src="img/gallery/gallery-2.jpg" alt="">
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="product-offer mb-30" style="height: 300px;">
-                    <img class="img-fluid rounded" src="img/gallery/gallery-3.jpeg" alt="">        
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="product-offer mb-30" style="height: 300px;">
-                    <img class="img-fluid rounded" src="img/gallery/gallery-4.jpeg" alt="">
-                </div>
+
+            <div class="text-center mt-4">
+                <a href="details/gallery/index.html" class="btn gallery-cta-btn py-2 px-4" target="_blank">Lihat Semua Galeri</a>
             </div>
         </div>
     </div>
     <!-- End -->
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0 text-center">
+                    <button type="button" class="close position-absolute" data-dismiss="modal"
+                            aria-label="Close" style="right: 16px; top: 10px; font-size: 2rem; z-index: 10;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <img id="galleryModalImg" src="" alt="Dokumentasi Kegiatan" style="max-width: 100%; max-height: 80vh;">
+                    <p id="galleryModalCaption" class="text-white mt-3 px-3"></p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Maps  -->
     <div class="embed-responsive embed-responsive-custom">
