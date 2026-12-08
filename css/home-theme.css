@@ -244,6 +244,11 @@ body.home-page .gallery-cta-btn:focus {
     filter: brightness(1.08);
 }
 
+/* --- Ikon kaca pembesar di Our Products: jadi lingkaran, bukan kotak --- */
+body.home-page .product-action .btn-square {
+    border-radius: 50%;
+}
+
 body.home-page .title-gradient {
     background: linear-gradient(90deg, #1f2a28 0%, #1f2a28 30%, #029848 100%);
     -webkit-background-clip: text;
