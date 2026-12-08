@@ -15,6 +15,119 @@ body.home-page {
     font-family: var(--home-font);
 }
 
+/* ============================================================
+   Perbaikan mobile view
+   ============================================================ */
+@media (max-width: 767.98px) {
+    /* 1. Hero carousel (ChemTrade/ChemCal/ChemLab/ChemConst): caption
+       dirapatkan ke atas & teks diperkecil supaya tombol "Details"
+       tidak jatuh ke zona tombol WhatsApp yang melayang di kanan
+       bawah layar, tapi tinggi slide tidak dibuat berlebihan supaya
+       tidak ada jarak kosong besar di bawah tombol. */
+    body.home-page #header-carousel .carousel-item {
+        height: 400px !important;
+    }
+
+    body.home-page #header-carousel .carousel-caption {
+        justify-content: flex-start !important;
+        padding-top: 20px;
+    }
+
+    body.home-page #header-carousel .carousel-caption h1.display-4 {
+        font-size: 1.8rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    body.home-page #header-carousel .carousel-caption p {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    body.home-page #header-carousel .carousel-caption .btn {
+        margin-top: 0 !important;
+    }
+}
+
+/* 2. "Produk Sensor Alat Sparing (WQMS)": teks keterangan di atas
+   gambar dibuat rata tengah (berlaku semua layar, bukan cuma mobile). */
+body.home-page .product-offer .offer-text h6 {
+    text-align: center;
+}
+
+/* 3. Judul produk: kalau tidak muat, turun ke baris baru alih-alih
+   dipotong "..." (sebelumnya .text-truncate bikin teks nyender ke
+   kartu/slide sebelah karena white-space: nowrap). */
+body.home-page .product-item .text-center a.h6,
+body.home-page #productsMobileCarousel .text-center a.h6 {
+    display: inline-block;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* ============================================================
+   "Our Products" khusus mobile (<768px): carousel geser dengan
+   tombol panah kiri-kanan, menyamakan style carousel sertifikat.
+   Grid desktop/tablet tidak berubah (disembunyikan lewat d-none
+   d-md-block di HTML, bukan lewat CSS ini).
+   ============================================================ */
+body.home-page .product-mobile-frame {
+    position: relative;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+body.home-page .product-mobile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* Icon kaca pembesar ke detail produk, sama fungsinya dengan versi
+   desktop, tapi dibuat selalu tampil (bukan muncul saat hover) karena
+   di layar sentuh tidak ada hover. */
+body.home-page .product-mobile-zoom {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+/* Indikator dibiarkan position:absolute bawaan Bootstrap (dipindah
+   sedikit ke bawah lewat bottom negatif) supaya tetap jadi anak
+   langsung #productsMobileCarousel - itu wajib supaya Bootstrap bisa
+   otomatis menandai titik yang aktif saat carousel digeser/swipe.
+   Kalau dipindah ke luar/position:static, sinkronisasi itu berhenti
+   jalan (titik jadi tidak ikut bergerak ketika digeser). */
+body.home-page #productsMobileCarousel .carousel-indicators {
+    bottom: -34px;
+    margin-bottom: 0;
+}
+
+body.home-page #productsMobileCarouselWrap {
+    margin-bottom: 34px;
+}
+
+/* Panah dibuat putih polos (tanpa filter invert) */
+body.home-page #productsMobileCarousel .carousel-control-prev-icon,
+body.home-page #productsMobileCarousel .carousel-control-next-icon {
+    filter: none;
+}
+
 /* --- Navbar & footer: pakai warna paling gelap dari pilot content ---
    Navbar dan footer sama-sama memakai class Bootstrap .bg-dark,
    jadi satu override ini otomatis menyamakan keduanya. */

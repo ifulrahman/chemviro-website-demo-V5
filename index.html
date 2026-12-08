@@ -814,8 +814,10 @@
         <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
             <span class="bg-secondary pr-3"><span class="title-gradient">Our Products</span></span>
         </h2>
-        <div class="row px-xl-5">
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+        <!-- Grid produk: tampil mulai tablet/desktop (>=768px) -->
+        <div class="d-none d-md-block">
+        <div class="row px-xl-5 product-row">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/products-img/product-wqms.jpg" alt="">
@@ -831,7 +833,7 @@
                 </div>
             </div>
     
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/products-img/product-aqms.jpg" alt="">
@@ -847,7 +849,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/products-img/kalibrasi-aqms.jpg" alt="">
@@ -863,7 +865,7 @@
                 </div>
             </div>
             
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/home-img/CGA.png" alt="">
@@ -879,7 +881,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/products-img/industrial-hygiene.jpg" alt="">
@@ -895,7 +897,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/home-img/training.jpg" alt="">
@@ -911,7 +913,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-1 product-col">
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100 fixed-size rounded" src="img/home-img/produk-wqms-2.png" alt="">
@@ -921,12 +923,119 @@
                     </div>
                     <div class="text-center py-4">
                         <a class="h6 text-decoration-none text-truncate" href="details/produk-wqms/index.html">
-                            Produk Sensor Sparing 
+                            Produk Sensor Sparing
                         </a>
                     </div>
                 </div>
             </div>
-    
+
+        </div>
+        </div>
+        <!-- /.d-none d-md-block -->
+
+        <!-- Carousel produk: tampil khusus mobile (<768px), geser dengan
+             tombol panah kiri-kanan, mengikuti style carousel sertifikat -->
+        <div class="d-md-none" id="productsMobileCarouselWrap">
+            <div id="productsMobileCarousel" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="product-mobile-frame">
+                            <img src="img/products-img/product-wqms.jpg" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/chemtrade/wqms/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/chemtrade/wqms/index.html">
+                                Pemasangan WQMS <br>(Water Quality Monitoring System) <br><i>- Sparing -</i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="product-mobile-frame">
+                            <img src="img/products-img/product-aqms.jpg" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/chemtrade/aqms/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/chemtrade/aqms/index.html">
+                                Pemasangan AQMS <br> (Air Quality monitoring System)
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="product-mobile-frame">
+                            <img src="img/products-img/kalibrasi-aqms.jpg" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/chemcal/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/chemcal/index.html">
+                                Kalibrasi AQMS <br> (Air Quality monitoring System) <br> & WQMS Sparing
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="product-mobile-frame">
+                            <img src="img/home-img/CGA.png" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/chemcal/cems/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/chemcal/cems/index.html">
+                                CEMS <br> (Continuous Emission Monitoring Systems)
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="product-mobile-frame">
+                            <img src="img/products-img/industrial-hygiene.jpg" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/chemlab/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/chemlab/index.html">
+                                Industrial Hygiene
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="product-mobile-frame">
+                            <img src="img/home-img/training.jpg" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/chemconst/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/chemconst/index.html">
+                                Jasa Pelatihan / Training
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="product-mobile-frame">
+                            <img src="img/home-img/produk-wqms-2.png" alt="" class="product-mobile-img">
+                            <a class="product-mobile-zoom" href="details/produk-wqms/index.html"><i class="fa fa-search"></i></a>
+                        </div>
+                        <div class="text-center py-3">
+                            <a class="h6 text-decoration-none" href="details/produk-wqms/index.html">
+                                Produk Sensor Sparing
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="carousel-control-prev" href="#productsMobileCarousel" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#productsMobileCarousel" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+
+                <ol class="carousel-indicators">
+                    <li data-target="#productsMobileCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#productsMobileCarousel" data-slide-to="1"></li>
+                    <li data-target="#productsMobileCarousel" data-slide-to="2"></li>
+                    <li data-target="#productsMobileCarousel" data-slide-to="3"></li>
+                    <li data-target="#productsMobileCarousel" data-slide-to="4"></li>
+                    <li data-target="#productsMobileCarousel" data-slide-to="5"></li>
+                    <li data-target="#productsMobileCarousel" data-slide-to="6"></li>
+                </ol>
+            </div>
         </div>
     </div>
     <!-- Products End -->
