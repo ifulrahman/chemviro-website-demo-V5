@@ -249,6 +249,188 @@ body.home-page .product-action .btn-square {
     border-radius: 50%;
 }
 
+/* ============================================================
+   Popup beranda: satu popup saja berisi 3 slide (TMAT, Audit CEMS,
+   Sertifikasi ISO) yang bisa digeser (carousel Bootstrap, swipe-
+   friendly), menggantikan 3 popup terpisah yang muncul berurutan.
+   ============================================================ */
+body.home-page .popup-home-content--carousel {
+    max-width: 480px;
+    width: 90%;
+    background: rgba(31, 41, 38, 0.35);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Indikator titik & panah navigasi: kecil, bulat, konsisten dengan tema oval */
+body.home-page #homePopupCarousel .carousel-indicators {
+    bottom: 10px;
+    margin-bottom: 0;
+}
+
+body.home-page #homePopupCarousel .carousel-indicators li {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+body.home-page #homePopupCarousel .carousel-indicators .active {
+    width: 22px;
+    border-radius: 999px;
+    background-color: #ffffff;
+}
+
+body.home-page #homePopupCarousel .carousel-control-prev,
+body.home-page #homePopupCarousel .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    width: 34px;
+    height: 34px;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    opacity: 0.85;
+}
+
+body.home-page #homePopupCarousel .carousel-control-prev {
+    left: 10px;
+}
+
+body.home-page #homePopupCarousel .carousel-control-next {
+    right: 10px;
+}
+
+body.home-page #homePopupCarousel .carousel-control-prev-icon,
+body.home-page #homePopupCarousel .carousel-control-next-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* --- Slide Sertifikasi ISO: dipindah dari HTML inline (JS) ke CSS biasa --- */
+body.home-page .home-popup-iso {
+    font-family: 'Poppins', sans-serif;
+}
+
+body.home-page .home-popup-iso__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
+    padding: 22px 24px 18px;
+}
+
+body.home-page .home-popup-iso__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 22px;
+}
+
+body.home-page .home-popup-iso__eyebrow {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+body.home-page .home-popup-iso__title {
+    margin: 4px 0 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+body.home-page .home-popup-iso__body {
+    padding: 20px 24px 28px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+body.home-page .home-popup-iso__text {
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+body.home-page .home-popup-iso__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+body.home-page .home-popup-iso__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(236, 253, 245, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 8px;
+    border-left: 3px solid #059669;
+    padding: 10px 14px;
+}
+
+body.home-page .home-popup-iso__item img {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+body.home-page .home-popup-iso__item-title {
+    margin: 0;
+    color: #065f46;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body.home-page .home-popup-iso__item-desc {
+    margin: 0;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+body.home-page .home-popup-iso__cta {
+    width: 100%;
+    background: #059669;
+    color: #ffffff;
+    border: 2px solid #059669;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+body.home-page .home-popup-iso__cta:hover,
+body.home-page .home-popup-iso__cta:focus {
+    background: #ffffff;
+    color: #059669;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
 body.home-page .title-gradient {
     background: linear-gradient(90deg, #1f2a28 0%, #1f2a28 30%, #029848 100%);
     -webkit-background-clip: text;
