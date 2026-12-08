@@ -10714,39 +10714,53 @@ body.modal-open .modal-backdrop {
     }
 }
 
-/* Tombol panah: lingkaran kaca, ukuran & posisi konsisten di semua slide */
+/* Tombol panah & indikator: disamakan dengan style popup geser beranda
+   (#homePopupCarousel) - lingkaran kaca kecil & titik oval, konsisten */
 #certificateCarousel .carousel-control-prev,
 #certificateCarousel .carousel-control-next {
-    width: 50px;
     top: 50%;
     bottom: auto;
+    width: 34px;
+    height: 34px;
     transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    opacity: 0.85;
+}
+
+#certificateCarousel .carousel-control-prev {
+    left: 10px;
+}
+
+#certificateCarousel .carousel-control-next {
+    right: 10px;
 }
 
 #certificateCarousel .carousel-control-prev-icon,
 #certificateCarousel .carousel-control-next-icon {
-    width: 40px;
-    height: 40px;
-    background-color: rgba(0, 0, 0, 0.35);
-    border-radius: 50%;
-    background-size: 45%;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    width: 16px;
+    height: 16px;
 }
 
-    #certificateCarousel .carousel-indicators {
-        bottom: -30px;
-    }
+#certificateCarousel .carousel-indicators {
+    bottom: -30px;
+    margin-bottom: 0;
+}
 
-    #certificateCarousel .carousel-indicators li {
-        background-color: grey;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-    }
+#certificateCarousel .carousel-indicators li {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: none;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
 
-    #certificateCarousel .carousel-indicators .active {
-        background-color: green;
-    }
+#certificateCarousel .carousel-indicators .active {
+    width: 22px;
+    border-radius: 999px;
+    background-color: #059669;
+}
 /* ------------------- END Certificate Carousel Styles ----------------- */
 
 
