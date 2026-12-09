@@ -888,3 +888,108 @@ body.home-page .announcement-logo {
 body.home-page .btn-view-detail {
     border-radius: 999px;
 }
+
+/* ============================================================
+   CTA Banner persis di atas footer: gradient hijau yang sama
+   dengan gradient hijau lain di beranda, + gambar 3D yang
+   menonjol keluar dari banner.
+   ============================================================ */
+body.home-page .cta-banner {
+    position: relative;
+    margin-top: 90px;
+    padding: 50px 0 0;
+    background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
+}
+
+/* Kolom teks & gambar dibuat rata bawah (bukan center) supaya kaki
+   foto selalu mentok persis di tepi bawah kotak hijau */
+body.home-page .cta-banner .row {
+    align-items: flex-end;
+}
+
+body.home-page .cta-banner__text {
+    padding-bottom: 50px;
+}
+
+body.home-page .cta-banner__title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+body.home-page .cta-banner__subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 480px;
+    margin-bottom: 26px;
+}
+
+body.home-page .cta-banner__btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #ffffff;
+    color: #059669;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.home-page .cta-banner__btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    color: #047a57;
+}
+
+body.home-page .cta-banner__visual {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 340px;
+}
+
+body.home-page .cta-banner__img {
+    max-width: 100%;
+    max-height: 460px;
+    height: auto;
+    margin-top: -160px;
+    filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.35));
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 991.98px) {
+    body.home-page .cta-banner {
+        padding-top: 50px;
+        padding-bottom: 0;
+        text-align: center;
+    }
+
+    body.home-page .cta-banner__text {
+        order: 1;
+        padding-bottom: 10px;
+    }
+
+    body.home-page .cta-banner__visual {
+        order: 2;
+        margin-top: 0;
+        min-height: 0;
+    }
+
+    body.home-page .cta-banner__img {
+        margin-top: 0;
+        max-height: 220px;
+    }
+
+    body.home-page .cta-banner__subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
