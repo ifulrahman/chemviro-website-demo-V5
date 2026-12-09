@@ -862,3 +862,29 @@ body.home-page .accreditation-card img {
         max-height: 44px;
     }
 }
+
+/* ============================================================
+   Kartu "Pengumuman Resmi": pakai font yang sama dengan heading
+   "Legalitas, Akreditasi, & Sertifikasi Mutu" (Poppins), dan
+   sudutnya dibuat lebih bulat/oval supaya tidak terasa kaku.
+   ============================================================ */
+body.home-page .announcement-card,
+body.home-page .announcement-title,
+body.home-page .announcement-text,
+body.home-page .announcement-date,
+body.home-page .announcement-card .badge-success,
+body.home-page .btn-view-detail {
+    font-family: 'Poppins', sans-serif;
+}
+
+body.home-page .announcement-card {
+    border-radius: 32px;
+}
+
+body.home-page .announcement-logo {
+    border-radius: 20px;
+}
+
+body.home-page .btn-view-detail {
+    border-radius: 999px;
+}
