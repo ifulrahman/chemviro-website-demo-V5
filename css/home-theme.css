@@ -703,3 +703,81 @@ body.home-page .home-section--certificate {
     box-shadow: 0 0 0 100vmax #ffffff;
     clip-path: inset(0 -100vmax 0 -100vmax);
 }
+
+/* ============================================================
+   "Our Customers": 3 baris strip logo berjalan otomatis (marquee),
+   tidak bisa digeser manual oleh user, ukuran logo diseragamkan
+   kecil, + fade putih di kiri-kanan yang agak melebar ke tengah
+   seperti referensi "Dibimbing".
+   ============================================================ */
+body.home-page .marquee-content img {
+    height: 85px;
+    width: auto;
+    max-height: 85px;
+    margin: 0 30px;
+    object-fit: contain;
+}
+
+/* Konten tiap baris sudah diduplikasi 4x di HTML (bukan 2x) supaya satu
+   "half" strip selalu lebih lebar dari layar manapun, sehingga animasi
+   translateX(-50%) looping mulus tanpa jeda putih di layar lebar.
+   Durasi animasi dinaikkan menyesuaikan logo yang lebih besar + konten
+   yang lebih panjang. */
+body.home-page .marquee-content {
+    animation-duration: 25s;
+}
+
+/* Baris ke-2 dibuat sedikit lebih lambat supaya ketiga baris tidak
+   terasa kaku bergerak serentak, tapi tetap satu arah: kanan ke kiri */
+body.home-page .marquee-content--row2 {
+    animation-duration: 25s;
+}
+
+@media (max-width: 768px) {
+    body.home-page .marquee-content img {
+        height: 55px;
+        max-height: 55px;
+        margin: 0 20px;
+    }
+
+    body.home-page .marquee-content {
+        animation-duration: 30s;
+    }
+
+    body.home-page .marquee-content--row2 {
+        animation-duration: 35s;
+    }
+}
+
+/* Jarak antar baris logo dirapatkan (dari mb-3 bawaan Bootstrap) */
+body.home-page .marquee-section .marquee {
+    margin-bottom: 1px;
+}
+
+body.home-page .marquee-section::before,
+body.home-page .marquee-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+body.home-page .marquee-section::before {
+    left: 0;
+    background: linear-gradient(to right, #ffffff 0%, #ffffff 35%, rgba(255, 255, 255, 0) 100%);
+}
+
+body.home-page .marquee-section::after {
+    right: 0;
+    background: linear-gradient(to left, #ffffff 0%, #ffffff 35%, rgba(255, 255, 255, 0) 100%);
+}
+
+@media (max-width: 575.98px) {
+    body.home-page .marquee-section::before,
+    body.home-page .marquee-section::after {
+        width: 120px;
+    }
+}
