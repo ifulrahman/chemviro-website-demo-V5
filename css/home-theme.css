@@ -993,3 +993,15 @@ body.home-page .cta-banner__img {
         margin-right: auto;
     }
 }
+
+/* ============================================================
+   Footer: font disamakan dengan section CTA/Legalitas (Poppins),
+   dan logo sosmed disejajarkan dengan baris copyright.
+   ============================================================ */
+body.home-page .site-footer {
+    font-family: 'Poppins', sans-serif;
+}
+
+body.home-page .footer-social-icons a:hover {
+    color: var(--primary, #029848) !important;
+}
