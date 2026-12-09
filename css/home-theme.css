@@ -57,7 +57,7 @@ body.home-page .product-offer .offer-text h6 {
 /* 3. Judul produk: kalau tidak muat, turun ke baris baru alih-alih
    dipotong "..." (sebelumnya .text-truncate bikin teks nyender ke
    kartu/slide sebelah karena white-space: nowrap). */
-body.home-page .product-item .text-center a.h6,
+body.home-page .product-info__title,
 body.home-page #productsMobileCarousel .text-center a.h6 {
     display: inline-block;
     white-space: normal;
@@ -71,6 +71,13 @@ body.home-page #productsMobileCarousel .text-center a.h6 {
    Grid desktop/tablet tidak berubah (disembunyikan lewat d-none
    d-md-block di HTML, bukan lewat CSS ini).
    ============================================================ */
+body.home-page #productsMobileCarousel .carousel-item {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
 body.home-page .product-mobile-frame {
     position: relative;
     height: 260px;
@@ -78,19 +85,18 @@ body.home-page .product-mobile-frame {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 16px;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 body.home-page .product-mobile-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
 }
 
-/* Icon kaca pembesar ke detail produk, sama fungsinya dengan versi
-   desktop, tapi dibuat selalu tampil (bukan muncul saat hover) karena
-   di layar sentuh tidak ada hover. */
+/* Icon kaca pembesar ke detail produk, sama fungsinya & warnanya
+   dengan versi desktop, tapi dibuat selalu tampil (bukan muncul saat
+   hover) karena di layar sentuh tidak ada hover. */
 body.home-page .product-mobile-zoom {
     position: absolute;
     right: 14px;
@@ -101,10 +107,20 @@ body.home-page .product-mobile-zoom {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: #029848;
     color: #ffffff;
     font-size: 15px;
     text-decoration: none;
+}
+
+/* Tinggi caption disamakan (cukup untuk judul terpanjang 3 baris)
+   supaya tiap slide tingginya seragam - gambar sudah seragam lewat
+   .product-mobile-frame, tinggal teksnya yang perlu disamakan juga. */
+body.home-page #productsMobileCarousel .carousel-item > .text-center {
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Indikator dibiarkan position:absolute bawaan Bootstrap (dipindah
@@ -374,11 +390,6 @@ body.home-page .gallery-cta-btn:focus {
     filter: brightness(1.08);
 }
 
-/* --- Ikon kaca pembesar di Our Products: jadi lingkaran, bukan kotak --- */
-body.home-page .product-action .btn-square {
-    border-radius: 50%;
-}
-
 /* ============================================================
    Popup beranda: satu popup saja berisi 3 slide (TMAT, Audit CEMS,
    Sertifikasi ISO) yang bisa digeser (carousel Bootstrap, swipe-
@@ -544,19 +555,83 @@ body.home-page .title-gradient {
     color: transparent;
 }
 
-/* --- Judul produk di section "Our Products": font lebih menarik & profesional --- */
-body.home-page .product-item .text-center a.h6 {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.3px;
-    color: #1f2a28;
-    line-height: 1.5;
-    transition: color 0.3s ease;
+/* ============================================================
+   "Our Products": restyle ala kartu katalog (card putih berbingkai
+   tipis, gambar di atas, judul + tombol aksi di bawah) terinspirasi
+   dari referensi katalog produk yang diberikan user.
+   ============================================================ */
+body.home-page .product-col {
+    display: flex;
 }
 
-body.home-page .product-item .text-center a.h6:hover {
+body.home-page .product-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+body.home-page .product-item:hover {
+    border-color: #029848;
+    box-shadow: 0 12px 24px rgba(2, 152, 72, 0.12);
+    transform: translateY(-3px);
+}
+
+body.home-page .product-item .fixed-size {
+    height: 200px;
+}
+
+body.home-page .product-item .product-img {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+body.home-page .product-info {
+    padding: 14px 16px;
+    gap: 10px;
+}
+
+body.home-page .product-info__title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.2px;
+    color: #1f2a28;
+    line-height: 1.45;
+    transition: color 0.3s ease;
+    /* Disamakan tingginya (cukup untuk 3 baris, judul terpanjang)
+       supaya semua kartu produk seragam tingginya walau jumlah
+       baris judulnya beda-beda. */
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+}
+
+body.home-page .product-info__title:hover {
     color: #029848;
+}
+
+body.home-page .product-info__action {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #029848;
+    color: #ffffff;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+body.home-page .product-info__action:hover {
+    background-color: #026c35;
+    color: #ffffff;
+    transform: scale(1.08);
 }
 
 /* ============================================================
