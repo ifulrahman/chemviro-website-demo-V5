@@ -1005,3 +1005,263 @@ body.home-page .site-footer {
 body.home-page .footer-social-icons a:hover {
     color: var(--primary, #029848) !important;
 }
+
+/* ============================================================
+   "Informasi Terkini": section konten (dummy) yang nantinya jadi
+   penghubung konten dari Instagram/LinkedIn ke website. Kartu bisa
+   digeser horizontal, diikuti tombol panah & dot navigasi.
+   ============================================================ */
+body.home-page .info-section {
+    padding: 70px 0;
+    background-color: #ffffff;
+}
+
+body.home-page .info-eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+/* --- Featured (konten besar yang sedang di-highlight) --- */
+body.home-page .info-feature__img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+body.home-page .info-feature__img:hover {
+    box-shadow: 0 16px 32px rgba(2, 152, 72, 0.22);
+}
+
+body.home-page .info-feature__img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+body.home-page .info-feature__img:hover img {
+    transform: scale(1.06);
+}
+
+body.home-page .info-feature__img img.is-fading {
+    opacity: 0;
+}
+
+body.home-page .info-feature__title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    color: #6b7280;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    transition: opacity 0.3s ease;
+}
+
+body.home-page .info-feature__title.is-fading {
+    opacity: 0;
+}
+
+/* Gradasi hijau yang sama dengan tombol "Lihat Semua Galeri" */
+body.home-page .info-feature__link {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(2, 152, 72, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+body.home-page .info-feature__link:hover,
+body.home-page .info-feature__link:focus {
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 26px rgba(2, 152, 72, 0.45);
+    filter: brightness(1.08);
+}
+
+/* --- List di sebelah kanan: bergiliran menjadi featured --- */
+body.home-page .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+}
+
+body.home-page .info-list__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    background: none;
+    border: none;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+body.home-page .info-list__item:hover {
+    background-color: #f1f2f3;
+}
+
+body.home-page .info-list__item.is-active {
+    background-color: #e6f4ec;
+}
+
+body.home-page .info-list__thumb {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.home-page .info-list__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.home-page .info-list__title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.home-page .info-list__item.is-active .info-list__title {
+    color: var(--primary, #029848);
+}
+
+/* --- Navigasi panah + dot, melingkar/looping --- */
+body.home-page .info-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+body.home-page .info-arrow {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #1f2a28;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body.home-page .info-arrow:hover {
+    background-color: var(--primary, #029848);
+    border-color: var(--primary, #029848);
+    color: #ffffff;
+}
+
+body.home-page .info-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+body.home-page .info-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    transition: background-color 0.25s ease, width 0.25s ease;
+    cursor: pointer;
+}
+
+body.home-page .info-dots span.active {
+    width: 22px;
+    border-radius: 999px;
+    background-color: var(--primary, #029848);
+}
+
+@media (max-width: 767.98px) {
+    body.home-page .info-section {
+        padding: 44px 0;
+    }
+
+    body.home-page .info-list__thumb {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Hanya tampilkan ~3 judul, sisanya baru muncul saat digeser (scroll) */
+    body.home-page .info-list-wrapper {
+        position: relative;
+    }
+
+    body.home-page .info-list {
+        max-height: 180px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Tombol penanda bahwa daftar bisa digeser/scroll ke bawah,
+       sekaligus bisa diklik untuk langsung mentok ke bawah */
+    body.home-page .info-list-scroll-hint {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 44px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 4px;
+        border: none;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 80%);
+        color: var(--primary, #029848);
+        font-size: 14px;
+        cursor: pointer;
+        outline: none;
+        box-shadow: none;
+        animation: infoScrollHintBounce 1.6s ease-in-out infinite;
+    }
+
+    body.home-page .info-list-scroll-hint:focus,
+    body.home-page .info-list-scroll-hint:active {
+        outline: none;
+        box-shadow: none;
+    }
+
+    @keyframes infoScrollHintBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(4px); }
+    }
+}
+
+@media (min-width: 768px) {
+    body.home-page .info-list-scroll-hint {
+        display: none;
+    }
+}

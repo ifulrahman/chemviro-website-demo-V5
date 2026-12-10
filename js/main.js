@@ -294,3 +294,101 @@ if (window.jQuery) {
       if (e.key === 'Escape' && logoModal && logoModal.style.display === 'flex') closeLogo();
     });
 })();
+
+// Section "Informasi Terkini": satu konten besar (highlight) bergiliran
+// dengan konten lain di daftar kanan, lewat tombol panah/dot, looping.
+(function () {
+  const listWrapper = document.getElementById('infoList');
+  const dotsWrapper = document.getElementById('infoDots');
+  const featureImg = document.getElementById('infoFeatureImg');
+  const featureTitle = document.getElementById('infoFeatureTitle');
+  if (!listWrapper || !dotsWrapper || !featureImg || !featureTitle) return;
+
+  const listItems = Array.from(listWrapper.querySelectorAll('.info-list__item'));
+  const items = listItems.map(function (item) {
+    const thumbImg = item.querySelector('.info-list__thumb img');
+    return {
+      src: thumbImg.getAttribute('src'),
+      alt: thumbImg.getAttribute('alt'),
+      title: item.querySelector('.info-list__title').textContent.trim()
+    };
+  });
+
+  listItems.forEach(function (item, i) {
+    const dot = document.createElement('span');
+    dot.addEventListener('click', function () { setActive(i); });
+    dotsWrapper.appendChild(dot);
+    item.addEventListener('click', function () { setActive(i); });
+  });
+  const dots = Array.from(dotsWrapper.children);
+
+  let currentIndex = 0;
+
+  function setActive(index) {
+    currentIndex = ((index % items.length) + items.length) % items.length;
+    const data = items[currentIndex];
+
+    featureImg.classList.add('is-fading');
+    featureTitle.classList.add('is-fading');
+    window.setTimeout(function () {
+      featureImg.src = data.src;
+      featureImg.alt = data.alt;
+      featureTitle.textContent = data.title;
+      featureImg.classList.remove('is-fading');
+      featureTitle.classList.remove('is-fading');
+    }, 220);
+
+    listItems.forEach(function (item, i) {
+      item.classList.toggle('is-active', i === currentIndex);
+    });
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  const prevBtn = document.querySelector('.info-arrow--prev');
+  const nextBtn = document.querySelector('.info-arrow--next');
+  if (prevBtn) prevBtn.addEventListener('click', function () { setActive(currentIndex - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { setActive(currentIndex + 1); });
+
+  const scrollHintBtn = document.getElementById('infoListScrollHint');
+  if (scrollHintBtn) {
+    const scrollHintIcon = scrollHintBtn.querySelector('i');
+    let isAtBottom = false;
+
+    function updateHintIcon() {
+      if (!scrollHintIcon) return;
+      scrollHintIcon.classList.toggle('fa-chevron-down', !isAtBottom);
+      scrollHintIcon.classList.toggle('fa-chevron-up', isAtBottom);
+    }
+
+    // Deteksi posisi scroll manual (bukan hanya lewat klik tombol),
+    // supaya ikon tetap akurat walau user geser sendiri dengan jari.
+    function checkScrollPosition() {
+      const threshold = 4;
+      const atBottom = listWrapper.scrollTop + listWrapper.clientHeight >= listWrapper.scrollHeight - threshold;
+      const atTop = listWrapper.scrollTop <= threshold;
+      if (atBottom) {
+        isAtBottom = true;
+      } else if (atTop) {
+        isAtBottom = false;
+      }
+      updateHintIcon();
+    }
+    listWrapper.addEventListener('scroll', checkScrollPosition);
+
+    scrollHintBtn.addEventListener('click', function () {
+      if (isAtBottom) {
+        listWrapper.scrollTo({ top: 0, behavior: 'smooth' });
+        setActive(0);
+      } else {
+        listWrapper.scrollTo({ top: listWrapper.scrollHeight, behavior: 'smooth' });
+        setActive(items.length - 1);
+      }
+      isAtBottom = !isAtBottom;
+      updateHintIcon();
+    });
+  }
+
+  setActive(0);
+})();
