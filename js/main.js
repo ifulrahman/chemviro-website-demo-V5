@@ -302,7 +302,11 @@ if (window.jQuery) {
   const dotsWrapper = document.getElementById('infoDots');
   const featureImg = document.getElementById('infoFeatureImg');
   const featureTitle = document.getElementById('infoFeatureTitle');
+  const featureImgLink = document.getElementById('infoFeatureImgLink');
+  const featureLink = document.getElementById('infoFeatureLink');
   if (!listWrapper || !dotsWrapper || !featureImg || !featureTitle) return;
+
+  const defaultLink = featureLink ? featureLink.getAttribute('href') : null;
 
   const listItems = Array.from(listWrapper.querySelectorAll('.info-list__item'));
   const items = listItems.map(function (item) {
@@ -310,7 +314,8 @@ if (window.jQuery) {
     return {
       src: thumbImg.getAttribute('src'),
       alt: thumbImg.getAttribute('alt'),
-      title: item.querySelector('.info-list__title').textContent.trim()
+      title: item.querySelector('.info-list__title').textContent.trim(),
+      link: item.getAttribute('data-link') || defaultLink
     };
   });
 
@@ -336,6 +341,8 @@ if (window.jQuery) {
       featureTitle.textContent = data.title;
       featureImg.classList.remove('is-fading');
       featureTitle.classList.remove('is-fading');
+      if (featureImgLink) featureImgLink.href = data.link;
+      if (featureLink) featureLink.href = data.link;
     }, 220);
 
     listItems.forEach(function (item, i) {
